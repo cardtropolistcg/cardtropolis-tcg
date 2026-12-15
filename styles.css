@@ -268,7 +268,8 @@ section { padding: 60px 0; }
 
 /* Hours table */
 .hours-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
-.hours-table td { padding: 8px 4px; border-bottom: 2px dotted rgba(19,27,48,0.2); font-size: 0.95rem; color: var(--ink); }
+.hours-table th, .hours-table td { padding: 8px 4px; border-bottom: 2px dotted rgba(19,27,48,0.2); font-size: 0.95rem; color: var(--ink); }
+.hours-table th { text-align: left; font-weight: 700; }
 .hours-table td:last-child { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
 
 /* Alert banner (temporary store notices) */
@@ -348,6 +349,20 @@ footer {
 }
 
 html { scroll-behavior: smooth; }
+
+/* Accessibility: distinguish in-content links (not nav tabs / buttons) with an underline */
+.announce a, .note a, .footer-col a, .contact-line a, section p a, .gallery figcaption a { text-decoration: underline; }
+/* Respect reduced-motion for page scrolling */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Carousel pause/play control (keyboard-operable — WCAG 2.2.2) */
+.carousel-toggle {
+  position: absolute; right: 12px; bottom: 12px; z-index: 3;
+  font: 800 0.75rem/1 'Nunito', system-ui, sans-serif; color: var(--white); background: var(--blue);
+  border: 2px solid var(--ink); border-radius: 6px; padding: 7px 13px; cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.carousel-toggle:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+.carousel-toggle:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 
 /* ---------- Responsive / mobile ---------- */
 img { max-width: 100%; }
